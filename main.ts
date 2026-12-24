@@ -6,8 +6,10 @@
 // (emit one space only if more text follows on the same line).
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 
-const name = readdirSync('/input')[0];
-const buf = readFileSync('/input/' + name);
+const inDir = process.env.MAKEFUN_INPUT_DIR || '/input';
+const outDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
+const name = readdirSync(inDir)[0];
+const buf = readFileSync(inDir + '/' + name);
 const n = buf.length;
 let w = 0;
 let s = 0;
@@ -94,4 +96,4 @@ if (chunk) {
   }
 }
 
-writeFileSync('/output/' + name.slice(0, -3) + '.out', buf.subarray(0, w));
+writeFileSync(outDir + '/' + name.slice(0, -3) + '.out', buf.subarray(0, w));
